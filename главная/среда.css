@@ -1,0 +1,130 @@
+/* Общая оболочка трёх редакторов и словарей */
+[hidden] { display:none!important }
+.среда { --цвет:#e3e8f2; --подсветка:#b3d2ff; --высота:clamp(402px,49vh,620px); min-height:100svh; display:flex; flex-direction:column }
+.модуль-1 { --цвет:#659dff; --подсветка:#99c1ff }
+.модуль-2 { --цвет:#ff726b; --подсветка:#ff9992 }
+.среда main { flex:1; min-width:0; padding:clamp(40px,4.4vw,72px) 0 48px }
+.среда h1 { font-size:clamp(46px,5.3vw,84px); letter-spacing:-.065em }
+.сосед { display:inline-flex; align-items:center; background:#181a20; border:1px solid #393c44; padding:12px 18px; border-radius:8px; font-size:15px; font-weight:600 }
+.сосед:hover { border-color:var(--цвет); background:#21232b }
+.модули { display:flex; align-items:center; gap:clamp(20px,3vw,50px); margin:30px 0 24px; border-bottom:1px solid var(--линия) }
+.модули a { display:flex; align-items:center; gap:10px; height:58px; color:#9fa5b1; font-size:17px; font-weight:600; letter-spacing:-.035em }
+.модули code { font:600 19px var(--моно); letter-spacing:-.1em }
+.модули a:nth-child(2) code { color:var(--синий) }
+.модули a:nth-child(3) code { color:#ff655e }
+.модули a:hover,.модули .текущий { color:white }
+.модули .текущий { box-shadow:0 2px var(--цвет) }
+#песочница { display:grid; grid-template-columns:53% 47%; border:1px solid #333740; border-radius:14px; overflow:hidden }
+.редактор,.экран { min-width:0; background:#101217 }
+.редактор { border-right:1px solid #343741 }
+.экран { background:radial-gradient(#a2b3e226 1px,transparent 1px) center/18px 18px,#17191f }
+.панель,.дела,#виды,.управление,#статус { display:flex; align-items:center; gap:20px }
+.панель { justify-content:space-between; height:58px; padding:0 24px; background:#17191e; border-bottom:1px solid #31343b; font-size:14px }
+.панель h2 { font:600 15px var(--моно); letter-spacing:-.025em }
+.панель button,#открыть { font-size:14px; color:#b0b6c2 }
+.панель button:hover,#открыть:hover { color:#fff }
+#сброс:before { content:"↺ "; font-size:16px }
+#скачать:before { content:"↓ "; font-size:16px }
+#виды button { height:57px }
+#виды button[aria-pressed="true"] { color:white; box-shadow:inset 0 -2px var(--цвет) }
+#статус { font:13px var(--моно); gap:8px; white-space:nowrap }
+#статус:before { content:""; width:7px; height:7px; background:#66dda5; border-radius:50% }
+#статус.косяк:before { background:#ff766a }
+.бумага { position:relative; height:var(--высота) }
+.среда #код,#краска { position:absolute; inset:0; width:100%; height:100%; resize:none; padding:24px; border:0; border-radius:0; overflow:auto; white-space:pre; font:clamp(14px,1.25vw,18px)/1.75 var(--моно); font-variant-ligatures:none; background:none; tab-size:2; scrollbar-width:thin }
+#краска { pointer-events:none; scrollbar-color:transparent transparent }
+.среда #код { color:transparent; caret-color:white; scrollbar-color:#626975 transparent }
+#код:focus { outline:1px solid var(--цвет); outline-offset:-1px }
+#код::selection { background:#5488ef70 }
+.тег,.селектор,.ключ { color:var(--подсветка) }
+.атрибут,.имя { color:#a9b9ff }
+.цифра { color:#ffab85 }
+.слово,.среда .строка { color:#96e4cb }
+#превью,#образ,#перевод,#ошибка { height:var(--высота); overflow:auto }
+#превью,#ошибка { display:grid; align-content:safe center; padding:22px }
+#образ iframe { width:100%; height:100%; border:0; display:block }
+#перевод,#вывод,#ошибка { font:16px/1.7 var(--моно); padding:24px; background:#14161b; overflow-wrap:anywhere }
+#ошибка,#вывод.косяк { color:#ffa39e }
+.модуль-2 .бумага { height:calc(var(--высота) - 77px) }
+.модуль-2 #образ { background:#14161b }
+#вывод div:before { content:"› "; color:var(--цвет); font-weight:700 }
+.управление { height:77px; padding:0 24px; border-top:1px solid var(--линия); font:13px var(--моно); color:#959da9 }
+#пуск { color:#111319; background:#f3f5ff; font:600 15px Arial; border-radius:7px; padding:12px 19px }
+#пуск:hover { background:#ffdfdc }
+.подсказка { font-size:14px; color:#9fa6b2; margin-top:18px; line-height:1.7 }
+.подсказка code { color:#d3d7e0; overflow-wrap:anywhere }
+#открыть { margin-top:18px }
+#исходник { width:min(1000px,94%) }
+#текст { max-height:63vh; overflow:auto; background:#0b0c0f; color:#cadaf6; padding:18px; margin-top:20px; border-radius:8px }
+.поиск { display:flex; align-items:center; padding:0 18px; gap:15px; border:1px solid #343945; border-radius:9px; background:#14161b }
+.поиск:focus-within { border-color:var(--цвет) }
+.поиск:before { content:""; width:20px; height:20px; flex:none; background:radial-gradient(circle at 8px 8px,transparent 5px,#a4abba 6px 7px,transparent 8px),linear-gradient(45deg,transparent 38%,#a4abba 40% 60%,transparent 62%) bottom right/7px 7px no-repeat }
+#запрос { font:16px Arial; min-width:0; height:58px; background:none; color:inherit; flex:1; border:none; outline:none; scroll-margin:18px }
+#запрос::placeholder { color:#9a9fac }
+#количество { font:14px var(--моно); color:#c3c9d4 }
+#справочник { display:grid; grid-template-columns:200px minmax(0,1fr); gap:clamp(24px,4vw,72px); margin-top:32px }
+#группы { position:sticky; top:14px; display:flex; flex-direction:column; align-self:start; max-height:calc(100svh - 32px); overflow:auto; scrollbar-width:thin; gap:3px }
+#группы button { color:#aab0bc; padding:11px 15px; font-size:15px; text-align:left; border-radius:6px }
+#группы button:hover { color:white }
+#группы button[aria-pressed="true"] { color:var(--цвет); background:#1a1d23 }
+#термины h2 { font-size:26px; letter-spacing:-.04em; margin-bottom:16px }
+#термины dl { margin:0 0 40px; font:16px/1.5 var(--моно) }
+#термины dl div { display:grid; grid-template-columns:44% 1fr; border-top:1px solid var(--линия); align-items:center; padding:14px 0 }
+#термины dl div:hover { background:#121419 }
+#термины dt,#термины dd { overflow-wrap:anywhere; margin:0 }
+#термины dt { color:#b6bdcb; padding-right:12px }
+#термины dd { color:var(--подсветка); display:grid; grid-template-columns:34px 1fr; white-space:pre-wrap }
+#термины dd:before { content:"→"; color:#676e7e }
+#термины button { margin-top:12px; color:var(--подсветка); text-decoration:underline }
+@media(max-width:1080px) {
+ .панель { padding:0 15px; gap:12px }
+ .среда #код,#краска { padding:18px 14px; font-size:14px }
+ #виды,.дела { gap:14px }
+}
+@media(max-width:950px) {
+ #песочница { grid-template-columns:100% }
+ .редактор { border:0; border-bottom:1px solid var(--линия) }
+ .бумага { height:346px }
+ .модуль-0 .бумага { height:252px }
+ .модуль-2 .бумага { height:340px }
+ #превью,#образ,#перевод,#ошибка { height:320px }
+ .модуль-2 #образ { height:215px }
+ #справочник { grid-template-columns:1fr; gap:24px; margin-top:18px }
+ #группы { position:static; flex-direction:row; flex-wrap:wrap; max-height:none }
+ #группы button { padding:8px 11px; font-size:14px }
+}
+@media(max-width:610px) {
+ .среда main { padding:32px 0 }
+ .среда h1 { font-size:clamp(31px,8.7vw,46px) }
+ .сосед { font-size:13px; padding:9px 12px }
+ .модули { margin:16px 0; gap:20px }
+ .модули a { font-size:14px; height:46px; gap:6px }
+ .модули code { font-size:15px }
+ .среда #код,#краска { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.55; padding:14px }
+ .модуль-0 .бумага { height:296px }
+ .модуль-2 .бумага { height:348px }
+ .панель { height:50px; padding:0 12px }
+ #виды button { height:49px }
+ .панель h2 { font-size:14px }
+ .панель button { font-size:13px }
+ #виды,.дела { gap:12px }
+ #статус { font-size:11px; gap:5px }
+ .управление { height:64px; padding:0 14px }
+ #образ,#превью { height:288px }
+ #вывод,#ошибка,#перевод { font-size:14px; padding:15px }
+ .поиск { gap:8px; padding:0 10px }
+ #запрос { height:50px }
+ #термины dl { font-size:14px }
+ #термины dd { grid-template-columns:20px 1fr }
+ #термины h2 { font-size:23px }
+ #группы button { padding:7px 9px; font-size:13px }
+}
+@media(max-width:410px) {
+ .модули code,#скачать:before { display:none }
+ .модули { justify-content:space-between; gap:4px }
+ .панель button { font-size:12px }
+ .модуль-0 .бумага { height:342px }
+ .модуль-2 .бумага { height:379px }
+ .модуль-1 .бумага { height:328px }
+ .сосед { padding:8px; font-size:12px }
+}

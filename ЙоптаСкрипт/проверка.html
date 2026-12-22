@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Проверка ЙоптаСкрипта</title>
+<script src="yopta.js"></script>
+<script src="словарь.js"></script>
+<script src="район.js"></script>
+<script type="text/yopta">
+йопта привет(имя) жЫ
+  отвечаю "Здорово, " + имя + "!" нах
+есть
+ксива.хулиВыёбываешься("#тест").какПырну внатуре йопта() жЫ
+  ксива.хулиВыёбываешься("#тест").ухтыжёптыжМалява внатуре привет("Антон") нах
+есть нах
+</script>
+<body>
+<button id="тест">Тест</button>
+<pre id="отчёт"></pre>
+<script src="запуск.js"></script>
+<script>
+  const ошибки = [];
+  const пары = Object.values(СловарьЙопты).flat();
+  if (пары.length !== 710 + СловарьЙопты.Ёптастек.length) ошибки.push("Изменился размер словаря");
+  if (yopta('заначка.заныкать("заначка", мояЗаначка) нах') !== 'localStorage.setItem("заначка", мояЗаначка);')
+    ошибки.push("Строка или имя внутри идентификатора");
+  for (const [команда, ожидается] of пары) {
+    if (yopta(команда, "ys") !== ожидается) ошибки.push(команда);
+  }
+  const кнопка = document.querySelector("#тест");
+  кнопка.click();
+  if (кнопка.textContent !== "Здорово, Антон!") ошибки.push("Обработчик кнопки");
+  if (!document.querySelector('script[type="text/yopta"]')) ошибки.push("Исходник не сохранился");
+  document.querySelector("#отчёт").textContent = ошибки.length ?
+    ошибки.join("\n") : "Всё чётко. Проверены " + пары.length + " пар, обработчик и сохранение исходника.";
+</script>
+</body>
+</html>

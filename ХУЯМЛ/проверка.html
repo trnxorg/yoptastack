@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Проверка ХУЯМЛ</title>
+<script src="братан.js"></script>
+<body>
+<pre id="отчёт"></pre>
+<script>
+  const отчёт = document.getElementById("отчёт");
+  let всего = 0;
+  function проверить(условие, что) {
+    if (!условие) {
+      отчёт.textContent = "Провалено — " + что;
+      throw Error(что);
+    }
+    всего++;
+  }
+  const { собрать, теги, примочки } = ХУЯМЛ;
+  for (const [наш, их] of Object.entries(теги))
+    проверить(собрать("<" + наш + "/>").querySelector(их), наш);
+  for (const [наш, их] of Object.entries(примочки))
+    проверить(собрать('<кнопарь ' + наш + '="тест"/>').firstChild.getAttribute(их) === "тест", наш);
+
+  const кусок = собрать('<мутка><стрелка куда="#сюда">А &amp; Б</стрелка><днище погоняло="сюда">Всё</днище></мутка>');
+  проверить(кусок.querySelector("мутка > article > днище > footer#сюда")?.textContent === "Всё", "днище");
+  проверить(кусок.querySelector('a[href="#сюда"]')?.textContent === "А & Б", "ссылка");
+  проверить(собрать('<кнопарь сломано="да"/>').firstChild.disabled, "сломано");
+  проверить(собрать('<прикид откуда="шмотки.css"/>').firstChild.rel === "stylesheet", "прикид");
+  for (const текст of ['<тапки/>', '<днище>', '<хуйня></хуйнюшка>', '<хуйня onclick="нет"/>',
+    '<стрелка куда="javascript:void(0)"/>', '<!DOCTYPE хата>', '<фотка>ой</фотка>']) {
+    let поймали = false;
+    try { собрать(текст); } catch (ошибка) { поймали = ошибка instanceof SyntaxError; }
+    проверить(поймали, текст);
+  }
+  отчёт.textContent = "Всё чётко. Проверок пройдено — " + всего;
+</script>
+</body>
+</html>

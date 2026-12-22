@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" fill="#141411">
+  <defs>
+    <path id="звезда" d="M0 -29 Q3 -4 23 0 Q3 3 0 29 Q-3 3 -23 0 Q-3 -4 0 -29"/>
+    <path id="блик" d="M0 0h7v7h7v7h7v7h-7v-7H7V7H0zm14 0h7v7h7v7h-7V7h-7z" fill="white"/>
+  </defs>
+  <use href="#звезда" x="39" y="105"/>
+  <use href="#звезда" transform="translate(58 55) scale(.5)"/>
+  <use href="#звезда" transform="translate(289 153) scale(.78)"/>
+  <use href="#звезда" transform="translate(312 125) scale(.4)"/>
+  <g transform="rotate(12 173 115)">
+    <circle cx="178" cy="122" r="96"/>
+    <circle cx="171" cy="114" r="95" fill="#ffda2c" stroke="#141411" stroke-width="6"/>
+    <path d="M63 76h217v14h-9v14h-7v8h-7v7h-8v7h-44v-7h-8v-7h-7v-8h-7V91h-22v13h-7v8h-7v7h-8v7H95v-7h-8v-7h-7v-8h-7V90H63z"/>
+    <use href="#блик" x="94" y="87"/>
+    <use href="#блик" x="204" y="87"/>
+    <path d="M130 148q43 53 91 -8m-8 -3q6 1 13 8" fill="none" stroke="#141411" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <path d="M252 40l22 -26m-9 38l33 -12" stroke="#141411" stroke-width="6" stroke-linecap="round"/>
+</svg>

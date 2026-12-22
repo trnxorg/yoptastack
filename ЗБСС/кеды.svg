@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 265" stroke="#15191f" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+  <defs>
+    <path id="искра" d="M0-20Q2-3 15 0Q2 3 0 20Q-2 3-15 0Q-2-3 0-20" fill="#15191f" stroke-width="1"/>
+    <path id="шнурок" d="M0 0l-18 14q-8 11 5 11l20-17q2-9-7-8" fill="#fff"/>
+  </defs>
+  <g transform="rotate(-14 220 133)">
+    <g fill="none">
+      <path d="M9 129h46m-23-16h35M5 148h32M25 187h28" stroke="#1649db" stroke-width="6"/>
+      <path d="M48 96h23M22 165h15" stroke="#ef4035" stroke-width="6"/>
+      <path d="M184 85Q165 56 179 48Q192 41 201 83Q226 39 242 54Q256 71 201 83M201 83Q231 70 256 95"/>
+    </g>
+    <path fill="#15191f" d="M53 184l4 18 8 5 26 1 7-4 9 5 32 1 6-4 11 5 34 1 6-4 10 4 42 2 8-5 11 4q101 1 139-33l-1-23z"/>
+    <path fill="#fff" d="M55 161q-5-19 12-56l3-31q1-16 20-9 49 39 79 15l9-17q6-8 15 0 56 53 122 60 70 5 83 30l-2 21-326 15z"/>
+    <path fill="#1649db" d="M79 66q22-1 55 9l33-8 1 21-40 14z"/>
+    <path fill="#e3e9f7" d="M69 81q21 1 51 17 21 9 45-4l11-20q8-16 26 0l-7 17-30 32-102-5z"/>
+    <path fill="#1649db" d="M57 134q16-13 27-41l26 15 15 53-66 3z"/>
+    <path fill="#ef4035" d="M70 85q27 10 45 21l-7 14q-27-14-42-16z"/>
+    <path fill="#1649db" d="M178 81q-8 17 1 24 40 34 105 40l22-22-59-17-54-30z"/>
+    <path fill="#fff" d="M90 155l28-46q41 3 61-9l91 46-13 29z"/>
+    <path d="M99 158l50-49 21-3-50 54zm36 4 50-53 17 9-42 46zm39 2 42-39 19 8-37 33z" fill="#1649db" stroke="none"/>
+    <path fill="#ef4035" d="M252 170l56-48 24 4-45 46z"/>
+    <path fill="#1649db" d="M296 171q17-24 36-28 46-9 57-1l11 14-15 15z"/>
+    <g stroke-width="3">
+      <use href="#шнурок" x="204" y="79"/><use href="#шнурок" x="225" y="91"/>
+      <use href="#шнурок" x="246" y="101"/><use href="#шнурок" x="267" y="110"/>
+      <path fill="none" stroke-dasharray="3 6" d="M68 147l21-29m118 39 21-17 23 8-16 10m94-27 29 1"/>
+    </g>
+    <path fill="#fff" d="M50 156q6-9 77-3l132 14q93 3 136-17 18-9 18 9l-4 17q-34 37-168 27L56 196q-9-7-6-40z"/>
+    <path d="M50 168q40-7 154 5t202-14" fill="none" stroke-width="3"/>
+    <path fill="#1649db" d="M65 181l57 1 27 11-79-2z"/>
+    <path d="M176 191l37 3m137-9q32-7 46-16" fill="none"/>
+  </g>
+  <use href="#искра" x="358" y="39"/><use href="#искра" x="73" y="65"/>
+  <use href="#искра" transform="translate(101 52) scale(.55)"/>
+  <use href="#искра" transform="translate(390 39) scale(.5)"/>
+  <path d="M289 198l87-23m-59 33 37-10" stroke="#ef4035" stroke-width="6"/>
+</svg>

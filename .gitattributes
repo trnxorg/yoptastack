@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.svg text
+*.збсс text
+*.yopta text
+ЙоптаСкрипт/yopta.js -text whitespace=cr-at-eol linguist-vendored
+ЙоптаСкрипт/LICENSE.txt -text whitespace=cr-at-eol
+ЙоптаСкрипт/словарь.js linguist-generated

@@ -1,0 +1,16 @@
+/dist/
+node_modules/
+__pycache__/
+*.py[cod]
+*.zip
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.log
+.DS_Store
+Thumbs.db
+/хостинг/
+/резерв/
+ксива.txt

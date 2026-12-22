@@ -1,0 +1,95 @@
+* { box-sizing:border-box }
+:root { --чернила:#141411; --жёлтый:#ffda2c; --линия:2px solid var(--чернила); --код:Consolas,"Courier New",monospace }
+body { background:#f8f7f2; color:var(--чернила); font:16px Arial,sans-serif; margin:auto; width:min(1150px,90%) }
+a { color:inherit; text-decoration:none }
+a:hover { text-decoration:underline; text-underline-offset:4px }
+button,input { font:inherit; color:inherit }
+button { background:none; border:0; cursor:pointer; font-weight:700; padding:0 }
+button:hover { text-decoration:underline }
+h1,h2,h3,p,pre { margin:0 }
+[hidden] { display:none!important }
+.полоса,nav,.знак,.панель,.поиск,.афиша { display:flex; align-items:center; justify-content:space-between }
+header { height:84px; border-bottom:var(--линия) }
+.знак { gap:10px; font-size:23px; font-weight:900; letter-spacing:-1px }
+.знак span { font:bold 20px var(--код); background:var(--чернила); color:var(--жёлтый); padding:6px 8px; border-radius:8px; letter-spacing:-2px }
+nav { gap:32px; font-size:15px; font-weight:bold }
+#открыть { border:var(--линия); border-radius:8px; padding:10px 16px }
+#открыть:hover { background:var(--жёлтый); text-decoration:none }
+.афиша { padding:38px 4% 38px 0; gap:10px }
+.афиша img { width:32% }
+h1 { font:1000 clamp(52px,11.7vw,154px)/.99 "Arial Black",Arial,sans-serif; letter-spacing:-.037em; margin-left:-.025em }
+h1 span { display:inline-block; font:700 clamp(13px,1.5vw,20px) var(--код); vertical-align:top; margin:1em 0 0 1.4em; letter-spacing:-1px;
+  transform:rotate(-8deg); border:var(--линия); border-radius:24px; background:var(--жёлтый); padding:.27em .62em; box-shadow:2px 2px }
+.афиша p { font-size:clamp(18px,2.35vw,32px); letter-spacing:-.045em; margin:10px 0 0 4px }
+#песочница { display:grid; grid-template-columns:53% 47%; border:var(--линия); border-radius:16px; overflow:hidden; box-shadow:5px 5px; scroll-margin:30px }
+.панель { height:58px; padding:0 24px; border-bottom:var(--линия); background:#fff }
+.панель h2 { font-size:17px; letter-spacing:-.4px }
+.редактор { background:#1c1d20; color:#f9f7f0; border-right:var(--линия); min-width:0 }
+.редактор .панель { background:#252629; border-color:#3c3d40 }
+.редактор h2 { font:700 16px var(--код); display:flex; align-items:center; gap:12px }
+.редактор h2:before { content:"</>"; color:var(--жёлтый); font-weight:900; letter-spacing:-2px }
+#сброс { color:#dbdbda; font:14px Arial; padding:8px 0 }
+.бумага { position:relative; height:292px }
+#код,#краска { position:absolute; inset:0; width:100%; height:100%; padding:26px 22px; margin:0; border:none; white-space:pre;
+  overflow:auto; resize:none; background:none; font:clamp(14px,1.23vw,17px)/1.75 var(--код); tab-size:2; scrollbar-width:thin }
+#краска { pointer-events:none; scrollbar-color:transparent transparent }
+#код { color:transparent; caret-color:white; scrollbar-color:#666 transparent }
+#код:focus { outline:1px solid var(--жёлтый); outline-offset:-3px }
+#код::selection { background:#829aff60 }
+.тег { color:#ffda54 }
+.атрибут { color:#91cdff }
+.строка { color:#b3e497 }
+.экран { background:radial-gradient(#cecdc6 1px,transparent 1.3px) 0 0/16px 16px,#f2f1eb; min-width:0 }
+#статус { font:14px var(--код); display:flex; align-items:center; gap:8px }
+#статус:before { content:""; width:9px; height:9px; border-radius:100%; background:#39b56c }
+#статус.косяк:before { background:#e24931 }
+#превью,#ошибка { display:grid; align-content:safe center; min-height:292px; padding:22px; max-height:450px; overflow:auto }
+#ошибка { color:#a42a12; background:#fff1ed; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6 }
+#словарь { padding:78px 0 }
+.поиск { gap:16px; flex-wrap:wrap; margin-bottom:32px }
+.поиск h2 { font-size:clamp(38px,5vw,64px); letter-spacing:-.065em }
+input { padding:13px 16px; border:var(--линия); background:white; border-radius:9px; width:min(320px,100%) }
+h3 { margin:30px 0 14px; font-size:22px; letter-spacing:-.04em }
+#термины>div { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr)); gap:0 34px }
+#термины>div>div { border-top:1px solid #cccac0; padding:13px 0; font:15px var(--код); display:flex; justify-content:space-between; gap:8px }
+code { color:#595852 }
+footer { padding:28px 0; border-top:var(--линия) }
+dialog { width:min(960px,95%); border:var(--линия); border-radius:14px; padding:0; box-shadow:5px 5px }
+dialog::backdrop { background:#141411aa }
+#текст { background:#1c1d20; color:#ffda54; padding:20px; font:15px/1.65 var(--код); overflow:auto; max-height:70vh }
+@media(max-width:1000px) {
+  #песочница { grid-template-columns:100% }
+  .редактор { border-right:none }
+  .бумага { height:255px }
+  .афиша { padding-right:0 }
+  .афиша img { width:29% }
+  #код,#краска { font-size:15px; padding:20px }
+  #превью,#ошибка { min-height:265px }
+}
+@media(max-width:760px) {
+  nav .сосед { display:none }
+}
+@media(max-width:620px) {
+  header { height:68px }
+  nav { gap:14px; font-size:13px }
+  nav a:first-child { display:none }
+  .знак { font-size:18px; gap:6px }
+  .знак span { font-size:15px; padding:6px }
+  #открыть { padding:8px }
+  .афиша { position:relative; padding:38px 0 32px }
+  .афиша img { width:26%; position:absolute; right:-2%; top:24px }
+  h1 { font-size:13vw }
+  h1 span { margin:.1em 0 0 .65em; font-size:3vw; padding:.2em .45em }
+  .афиша p { margin:12px 0 0; font-size:5vw }
+  .панель { height:50px; padding:0 14px }
+  #код,#краска { font-size:14px; padding:16px 14px; white-space:pre-wrap; overflow-wrap:anywhere }
+  .бумага { height:302px }
+  #словарь { padding:50px 0 }
+  footer { font-size:14px }
+  #термины>div>div { font-size:13px }
+}
+@media(max-width:365px) {
+  nav { gap:10px; font-size:12px }
+  .знак { font-size:16px }
+  .бумага { height:360px }
+}
